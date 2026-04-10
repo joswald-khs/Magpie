@@ -4,10 +4,10 @@ public class Magpie
      * Pick a default response to use if nothing else fits.
      * @return a non-committal string
      */
-    private String getRandomResponse()
+    private String getRandomResponse()        
     {
         final int NUMBER_OF_RESPONSES = 4;
-        int whichResponse = 0;         
+        int whichResponse = 0;          // revise this assignment statement      
         String response = "";
 
         if (whichResponse == 0)

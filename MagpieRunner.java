@@ -1,5 +1,5 @@
 /**
- * MagpieRunner.java
+ * MagpieRunner.java (version 2)
  * A program to carry on conversations with a human user.
  * Create a Magpie, give it user input, and print its replies.
  */
@@ -8,8 +8,8 @@ import java.util.Scanner;      // class necessary to read input from the keyboar
 public class MagpieRunner
 {   
    public static void main(String[] args)
-   {
-      Magpie maggie = new Magpie();  // creates a Magpie object named maggie		
+   {                                   // This is the only change to the code
+      Magpie maggie = new Magpie();  // creates a Magpie2 object named maggie		
       String greeting = maggie.getGreeting();  // calls the getGreeting method 
                                                //     on the maggie object
       System.out.println(greeting);
@@ -24,8 +24,10 @@ public class MagpieRunner
       {                  // calls the getResponse method on the maggie object
          String response = maggie.getResponse(statement);                    
          System.out.println(response);         
-         statement = in.nextLine();          // reads in the users response
+         statement = in.nextLine();        
       }
-      in.close();                            // closes the input file
+      System.out.println("Thank you for the conversation. Have a nice day.");
+      in.close();
+
    }
 }
