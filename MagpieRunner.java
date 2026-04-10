@@ -9,7 +9,7 @@ public class MagpieRunner
 {   
    public static void main(String[] args)
    {                                   // This is the only change to the code
-      Magpie maggie = new Magpie();  // creates a Magpie2 object named maggie		
+      Magpie maggie = new Magpie();  // creates a Magpie2 object named maggie        
       String greeting = maggie.getGreeting();  // calls the getGreeting method 
                                                //     on the maggie object
       System.out.println(greeting);
@@ -19,7 +19,7 @@ public class MagpieRunner
       
       String statement = in.nextLine();       // reads a line of text 
                                               //   from the keyboard
-		
+        
       while (!statement.equals("Bye"))       // loop stopping condition
       {                  // calls the getResponse method on the maggie object
          String response = maggie.getResponse(statement);                    

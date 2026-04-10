@@ -7,7 +7,7 @@ public class Magpie
     private String getRandomResponse()        
     {
         final int NUMBER_OF_RESPONSES = 4;
-        int whichResponse = 0;          // revise this assignment statement      
+        int whichResponse = randomNonNegativeInt(NUMBER_OF_RESPONSES);          // revise this assignment statement      
         String response = "";
 
         if (whichResponse == 0)
@@ -38,16 +38,14 @@ public class Magpie
     }
     
     private int randomIntInRange( int min, int max ) {
-        if( min > max ) { throw IllegalArgumentException( "min value cannot exceed max value: " + min + " > " + max); }
+        if( min > max ) { throw new IllegalArgumentException( "min value cannot exceed max value: " + min + " > " + max); }
         int spread = max - min;
         int r = (int) (Math.random() * spread);
-        
-        
-        
+        return min + r;
     }
 
      /**
-     * Get a default greeting 	
+     * Get a default greeting     
      * @return a greeting
      */
     public String getGreeting()
