@@ -28,6 +28,23 @@ public class Magpie
         }
         return response;
     }
+    
+    private int randomNonNegativeInt() {
+        return randomNonNegativeInt( Integer.MAX_VALUE ); 
+    }
+    
+    private int randomNonNegativeInt( int max ) {
+        return randomIntInRange( 0, max );
+    }
+    
+    private int randomIntInRange( int min, int max ) {
+        if( min > max ) { throw IllegalArgumentException( "min value cannot exceed max value: " + min + " > " + max); }
+        int spread = max - min;
+        int r = (int) (Math.random() * spread);
+        
+        
+        
+    }
 
      /**
      * Get a default greeting 	
