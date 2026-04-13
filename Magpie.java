@@ -1,5 +1,9 @@
 public class Magpie
 {
+    private enum StatementType {
+        SUBJECT, SCHOOL, SPORT, UNKNOWN;
+    }
+    
     /**
      * Pick a default response to use if nothing else fits.
      * @return a non-committal string
@@ -45,8 +49,47 @@ public class Magpie
      */
     public String getResponse(String statement)
     {
-        String response = "";        
-        response = getRandomResponse();       
-        return response;
+        StatementType type = categorizeStatement(statement);
+        switch( type ) {
+            case SUBJECT: return "Is that your favorite class?";
+            case SCHOOL: return "Kents Hill is the best!";
+            case SPORT: return "That's a cool sport!";
+            case UNKNOWN: return getRandomResponse();
+            default: return getRandomResponse();
+        }
     }
+    
+    private StatementType categorizeStatement(String statement) {
+        if( isSubjectRelated( statement ) ) { return StatementType.SUBJECT; }
+        if( isSchoolRelated( statement ) ) { return StatementType.SCHOOL; }
+        if( isSportRelated( statement ) ) { return StatementType.SPORT; }
+        return StatementType.UNKNOWN;
+    }
+    
+    private boolean isSubjectRelated(String statement) {
+        String[] subjectVariants = {"Math ", "math ", " math ", " Math ", " math,", " Math,", " math.", " Math.", "Science ", "science ", " science ", " Science ", " science,", " Science,", " science.", " Sceince."};
+        return containsAnyVariant( statement, subjectVariants );
+
+    }
+    
+    private boolean isSchoolRelated(String statement) {
+        String[] schoolVariants = {"KHS", "Kents Hill"};
+        return containsAnyVariant( statement, schoolVariants );
+    }
+    
+    private boolean isSportRelated(String statement) { 
+        String[] sportVariants = {"baseball", "Baseball", "basketball", "Basketball", "football", "Football", "Soccer", "soccer", "track", "Track", "equestrian", "Equestrian", "Lacrosse", "lacrosse", "hockey", "Hockey", "golf", "Golf", "tennis", "Tennis", "ski", "Ski", "Snowboard", "snowboard"};
+        return containsAnyVariant( statement, sportVariants );
+    }
+    
+    
+    
+    private boolean containsAnyVariant(String string, String[] variants) {
+        for( String s : variants ) {
+            if( string.indexOf(s) != -1 ) {
+                return true;
+            }
+        }   
+        return false;        
+    }    
 }
