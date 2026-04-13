@@ -67,7 +67,7 @@ public class Magpie
     }
     
     private boolean isSubjectRelated(String statement) {
-        String[] subjectVariants = {"Math ", "math ", " math ", " Math ", " math,", " Math,", " math.", " Math.", "Science ", "science ", " science ", " Science ", " science,", " Science,", " science.", " Sceince."};
+        String[] subjectVariants = {"math", "science"};
         return containsAnyVariant( statement, subjectVariants );
 
     }
@@ -78,18 +78,45 @@ public class Magpie
     }
     
     private boolean isSportRelated(String statement) { 
-        String[] sportVariants = {"baseball", "Baseball", "basketball", "Basketball", "football", "Football", "Soccer", "soccer", "track", "Track", "equestrian", "Equestrian", "Lacrosse", "lacrosse", "hockey", "Hockey", "golf", "Golf", "tennis", "Tennis", "ski", "Ski", "Snowboard", "snowboard"};
+        String[] sportVariants = {"baseball", "basketball", "football", "soccer", "track", "equestrian", "lacrosse", "hockey", "golf", "tennis", "ski", "snowboard"};
         return containsAnyVariant( statement, sportVariants );
     }
-    
-    
-    
+        
     private boolean containsAnyVariant(String string, String[] variants) {
         for( String s : variants ) {
-            if( string.indexOf(s) != -1 ) {
+            if( findPhrase(string, s, 0) != -1 ) {
                 return true;
             }
         }   
         return false;        
+    }
+    
+    private int findPhrase(String statement, String goal, int startPos)
+    {
+       String phrase = statement.toLowerCase(); 
+       goal = goal.toLowerCase();
+       int position = phrase.indexOf(goal, startPos);
+       while (position >= 0)
+       {
+          String before = " ", after = " "; 
+          if (position > 0)
+          {
+             before = phrase.substring(position - 1, position);
+          }
+          if (position + goal.length() < phrase.length())
+          {
+             after = phrase.substring(position + goal.length(),
+    position + goal.length() + 1);
+          }
+    
+    /* determine the values of index, before, and after at this point in the method. */
+          if (((before.compareTo("a") < 0) || (before.compareTo("z") > 0)) && 
+             ((after.compareTo("a") < 0) || (after.compareTo("z") > 0)))
+          {
+              return position;
+          }
+          position = phrase.indexOf(goal, position + 1);
+       }
+       return -1;
     }    
 }
