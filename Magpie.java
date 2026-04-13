@@ -1,8 +1,39 @@
 public class Magpie
 {
     private enum StatementType {
-        SUBJECT, SCHOOL, SPORT, UNKNOWN;
+        I_WANT, WOULD_LIKE, SUBJECT, SCHOOL, SPORT, UNKNOWN;
     }
+    
+   /**
+    * Take a statement with "I want ." and transform it 
+    * into "I would like , too!"
+    * @param statement the user statement, assumed to contain 
+    *            "I want"
+    * @return the transformed statement
+    */
+   private String transformIWantStatement(String statement)
+   {
+      // Your code for Activity 3 Part b goes here
+      int subjectIndex = findPhrase(statement, "I want", 0);
+      String subject = statement.substring(subjectIndex + 7); // 7 = length of "I want "
+      return "I would like "  + subject + ",too!"; // Modify this statement to return the correct String
+   }
+
+
+   /**
+    * Take a statement with "Would you like to  with me?" 
+    * and transform it into 
+    * "When would you like me to  with you?"
+    * @param statement the user statement, assumed to contain "Would 
+    *            you like to" and "with me"
+    * @return the transformed statement
+    */
+   private String transformWouldYouLikeStatement(String statement)
+   {
+      // Your code for Activity 3 Part c goes here
+
+      return ""; // Modify this statement to return the correct String
+   }    
     
     /**
      * Pick a default response to use if nothing else fits.
@@ -54,6 +85,8 @@ public class Magpie
             case SUBJECT: return "Is that your favorite class?";
             case SCHOOL: return "Kents Hill is the best!";
             case SPORT: return "That's a cool sport!";
+            case I_WANT: return transformIWantStatement(statement);
+            case WOULD_LIKE: return transformWouldYouLikeStatement(statement);
             case UNKNOWN: return getRandomResponse();
             default: return getRandomResponse();
         }
@@ -63,13 +96,22 @@ public class Magpie
         if( isSubjectRelated( statement ) ) { return StatementType.SUBJECT; }
         if( isSchoolRelated( statement ) ) { return StatementType.SCHOOL; }
         if( isSportRelated( statement ) ) { return StatementType.SPORT; }
+        if( isIWantStatement( statement ) ) { return StatementType.I_WANT; }
+        if( isWouldLikeStatement( statement ) ) { return StatementType.WOULD_LIKE; }
         return StatementType.UNKNOWN;
+    }
+    
+    private boolean isIWantStatement(String statement) {
+        return findPhrase(statement, "I want", 0) >= 0;
+    }
+    
+    private boolean isWouldLikeStatement(String statement) {
+        return findPhrase(statement, "Would you like", 0) >= 0;
     }
     
     private boolean isSubjectRelated(String statement) {
         String[] subjectVariants = {"math", "science"};
         return containsAnyVariant( statement, subjectVariants );
-
     }
     
     private boolean isSchoolRelated(String statement) {
