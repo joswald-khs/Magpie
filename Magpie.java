@@ -3,38 +3,39 @@ public class Magpie
     private enum StatementType {
         I_WANT, WOULD_LIKE, SUBJECT, SCHOOL, SPORT, UNKNOWN;
     }
-    
-   /**
-    * Take a statement with "I want ." and transform it 
-    * into "I would like , too!"
-    * @param statement the user statement, assumed to contain 
-    *            "I want"
-    * @return the transformed statement
-    */
-   private String transformIWantStatement(String statement)
-   {
-      // Your code for Activity 3 Part b goes here
-      int subjectIndex = findPhrase(statement, "I want", 0);
-      String subject = statement.substring(subjectIndex + 7); // 7 = length of "I want "
-      return "I would like "  + subject + ",too!"; // Modify this statement to return the correct String
-   }
 
+    /**
+     * Take a statement with "I want ." and transform it 
+     * into "I would like , too!"
+     * @param statement the user statement, assumed to contain 
+     *            "I want"
+     * @return the transformed statement
+     */
+    private String transformIWantStatement(String statement)
+    {
+        // Your code for Activity 3 Part b goes here
+        int subjectIndex = findPhrase(statement, "I want", 0) + 7; // 7 = length of "I want "
+        String subject = statement.substring(subjectIndex); 
+        return "I would like "  + subject + ",too!"; // Modify this statement to return the correct String
+    }
 
-   /**
-    * Take a statement with "Would you like to  with me?" 
-    * and transform it into 
-    * "When would you like me to  with you?"
-    * @param statement the user statement, assumed to contain "Would 
-    *            you like to" and "with me"
-    * @return the transformed statement
-    */
-   private String transformWouldYouLikeStatement(String statement)
-   {
-      // Your code for Activity 3 Part c goes here
+    /**
+     * Take a statement with "Would you like to  with me?" 
+     * and transform it into 
+     * "When would you like me to  with you?"
+     * @param statement the user statement, assumed to contain "Would 
+     *            you like to" and "with me"
+     * @return the transformed statement
+     */
+    private String transformWouldYouLikeStatement(String statement)
+    {
+        // Your code for Activity 3 Part c goes here
+        int subjectIndex = findPhrase(statement, "Would you like", 0) + 15; // 15 = length of "Would you like "
+        int endOfSubjectIndex = findPhrase(statement, " with me", subjectIndex);
+        String subject = statement.substring(subjectIndex,endOfSubjectIndex);
+        return "When would you like me to " + subject + " with you?”"; // Modify this statement to return the correct String
+    }    
 
-      return ""; // Modify this statement to return the correct String
-   }    
-    
     /**
      * Pick a default response to use if nothing else fits.
      * @return a non-committal string
@@ -44,18 +45,18 @@ public class Magpie
         final String[] noncommitalResponses = {"Interesting.","Okay.","I haven't heard that before.","What else could you tell me about that?","Oh really?","Tell me more."};
         final int NUMBER_OF_RESPONSES = noncommitalResponses.length;
         int whichResponse = randomNonNegativeInt(NUMBER_OF_RESPONSES); 
-        
+
         return noncommitalResponses[whichResponse];
     }
-    
+
     private int randomNonNegativeInt() {
         return randomNonNegativeInt( Integer.MAX_VALUE ); 
     }
-    
+
     private int randomNonNegativeInt( int max ) {
         return randomIntInRange( 0, max );
     }
-    
+
     private int randomIntInRange( int min, int max ) {
         if( min > max ) { throw new IllegalArgumentException( "min value cannot exceed max value: " + min + " > " + max); }
         int spread = max - min;
@@ -63,7 +64,7 @@ public class Magpie
         return min + r;
     }
 
-     /**
+    /**
      * Get a default greeting     
      * @return a greeting
      */
@@ -91,7 +92,7 @@ public class Magpie
             default: return getRandomResponse();
         }
     }
-    
+
     private StatementType categorizeStatement(String statement) {
         if( isSubjectRelated( statement ) ) { return StatementType.SUBJECT; }
         if( isSchoolRelated( statement ) ) { return StatementType.SCHOOL; }
@@ -100,30 +101,30 @@ public class Magpie
         if( isWouldLikeStatement( statement ) ) { return StatementType.WOULD_LIKE; }
         return StatementType.UNKNOWN;
     }
-    
+
     private boolean isIWantStatement(String statement) {
         return findPhrase(statement, "I want", 0) >= 0;
     }
-    
+
     private boolean isWouldLikeStatement(String statement) {
         return findPhrase(statement, "Would you like", 0) >= 0;
     }
-    
+
     private boolean isSubjectRelated(String statement) {
         String[] subjectVariants = {"math", "science"};
         return containsAnyVariant( statement, subjectVariants );
     }
-    
+
     private boolean isSchoolRelated(String statement) {
         String[] schoolVariants = {"KHS", "Kents Hill"};
         return containsAnyVariant( statement, schoolVariants );
     }
-    
+
     private boolean isSportRelated(String statement) { 
         String[] sportVariants = {"baseball", "basketball", "football", "soccer", "track", "equestrian", "lacrosse", "hockey", "golf", "tennis", "ski", "snowboard"};
         return containsAnyVariant( statement, sportVariants );
     }
-        
+
     private boolean containsAnyVariant(String string, String[] variants) {
         for( String s : variants ) {
             if( findPhrase(string, s, 0) != -1 ) {
@@ -132,33 +133,33 @@ public class Magpie
         }   
         return false;        
     }
-    
+
     private int findPhrase(String statement, String goal, int startPos)
     {
-       String phrase = statement.toLowerCase(); 
-       goal = goal.toLowerCase();
-       int position = phrase.indexOf(goal, startPos);
-       while (position >= 0)
-       {
-          String before = " ", after = " "; 
-          if (position > 0)
-          {
-             before = phrase.substring(position - 1, position);
-          }
-          if (position + goal.length() < phrase.length())
-          {
-             after = phrase.substring(position + goal.length(),
-    position + goal.length() + 1);
-          }
-    
-    /* determine the values of index, before, and after at this point in the method. */
-          if (((before.compareTo("a") < 0) || (before.compareTo("z") > 0)) && 
-             ((after.compareTo("a") < 0) || (after.compareTo("z") > 0)))
-          {
-              return position;
-          }
-          position = phrase.indexOf(goal, position + 1);
-       }
-       return -1;
+        String phrase = statement.toLowerCase(); 
+        goal = goal.toLowerCase();
+        int position = phrase.indexOf(goal, startPos);
+        while (position >= 0)
+        {
+            String before = " ", after = " "; 
+            if (position > 0)
+            {
+                before = phrase.substring(position - 1, position);
+            }
+            if (position + goal.length() < phrase.length())
+            {
+                after = phrase.substring(position + goal.length(),
+                    position + goal.length() + 1);
+            }
+
+            /* determine the values of index, before, and after at this point in the method. */
+            if (((before.compareTo("a") < 0) || (before.compareTo("z") > 0)) && 
+            ((after.compareTo("a") < 0) || (after.compareTo("z") > 0)))
+            {
+                return position;
+            }
+            position = phrase.indexOf(goal, position + 1);
+        }
+        return -1;
     }    
 }
